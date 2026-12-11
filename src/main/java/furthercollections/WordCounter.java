@@ -26,6 +26,16 @@ public class WordCounter {
      */
     private void addWord(String word) {
         // TODO (Issue #2): Ignore null/empty words; increment existing count or put 1
+        if (word == null || word.isEmpty()) {
+            return;
+        }
+        Integer count = wordMap.get(word);
+        if (count == null) {
+            wordMap.put(word , 1);
+        }
+        else{
+            wordMap.put(word , count + 1);
+        }
     }
 
     /**
@@ -35,6 +45,13 @@ public class WordCounter {
      */
     public void addSentence(String sentence) {
         // TODO (Issue #2): Split sentence on spaces (" ") and pass each word to addWord()
+        if(sentence == null || sentence.isEmpty()){
+            return;
+        }
+        String[] words = sentence.split(" ");
+        for(String word : words){
+            addWord(word);
+        }
     }
 
     /**
@@ -51,5 +68,8 @@ public class WordCounter {
      */
     public void outputResults() {
         // TODO (Issue #2): Print each entry as "<word> : <count>"
+        for (Map.Entry<String, Integer> entry : wordMap.entrySet()) {
+            System.out.println(entry.getKey()+" : "+ entry.getValue());
+        }
     }
 }
